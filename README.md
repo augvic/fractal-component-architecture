@@ -31,7 +31,7 @@ Structure is decided first; implementation fills the shape the tree already decl
 
 ## Start here
 
-1. **Read the main document:** [fractal-component-architecture/readme.md](fractal-component-architecture/readme.md) — the vision and the language-agnostic rules (tree, leaves vs. branches, naming, composition root and dependency injection, abstract dependencies, actions, data carriers, errors, long-running components, adapters, configuration, and a checklist).
+1. **Read the main document:** [fractal-component-architecture/README.md](fractal-component-architecture/README.md) — the vision and the language-agnostic rules (tree, leaves vs. branches, naming, composition root and dependency injection, abstract dependencies, actions, data carriers, errors, long-running components, adapters, configuration, and a checklist).
 2. **Then pick your language** below to see how each idea materializes in concrete file layout and idioms.
 
 ### Main document at a glance
@@ -50,15 +50,15 @@ Structure is decided first; implementation fills the shape the tree already decl
 
 | Language | Guide |
 | --- | --- |
-| C | [languages/c](fractal-component-architecture/languages/c/file.md) |
-| C++ | [languages/cpp](fractal-component-architecture/languages/cpp/file.md) |
-| C# | [languages/csharp](fractal-component-architecture/languages/csharp/file.md) |
-| Go | [languages/go](fractal-component-architecture/languages/go/file.md) |
-| Java | [languages/java](fractal-component-architecture/languages/java/file.md) |
-| JavaScript / TypeScript | [languages/javascript-typescript](fractal-component-architecture/languages/javascript-typescript/file.md) |
-| Python | [languages/python](fractal-component-architecture/languages/python/file.md) |
-| Ruby | [languages/ruby](fractal-component-architecture/languages/ruby/file.md) |
-| Rust | [languages/rust](fractal-component-architecture/languages/rust/file.md) |
+| C | [C](fractal-component-architecture/languages/c/README.md) |
+| C++ | [C++](fractal-component-architecture/languages/cpp/README.md) |
+| C# | [C#](fractal-component-architecture/languages/csharp/README.md) |
+| Go | [Go](fractal-component-architecture/languages/go/README.md) |
+| Java | [Java](fractal-component-architecture/languages/java/README.md) |
+| JavaScript / TypeScript | [JavaScript / TypeScript](fractal-component-architecture/languages/javascript-typescript/README.md) |
+| Python | [Python](fractal-component-architecture/languages/python/README.md) |
+| Ruby | [Ruby](fractal-component-architecture/languages/ruby/README.md) |
+| Rust | [Rust](fractal-component-architecture/languages/rust/README.md) |
 
 Each guide assumes you have read the main document first.
 

@@ -377,15 +377,15 @@ The vision above is the same regardless of language. What changes is which nativ
 
 | # | Language | File | What's distinctive |
 |---|---|---|---|
-| 16.1 | 🐍 Python | [languages/python.md](languages/python/file.md) | `__init__.py` as the entry point every other language's own convention is modeled after here |
-| 16.2 | 🟨 JavaScript / TypeScript | [languages/javascript-typescript.md](languages/javascript-typescript/file.md) | `index.ts`, the closest exact parallel to `__init__.py` in any mainstream language |
-| 16.3 | ☕ Java | [languages/java.md](languages/java/file.md) | package-as-folder is compiler-enforced; no dedicated entry-point file needed |
-| 16.4 | 🟦 C# / .NET | [languages/csharp.md](languages/csharp/file.md) | nearly identical to Java's mapping, with .NET's own idioms (`record`, nullable reference types) |
-| 16.5 | 🐹 Go | [languages/go.md](languages/go/file.md) | any file in a folder is already part of that package — no aggregator file exists at all |
-| 16.6 | 🦀 Rust | [languages/rust.md](languages/rust/file.md) | `mod.rs`, a literal direct parallel to `__init__.py` |
-| 16.7 | 🔷 C++ | [languages/cpp.md](languages/cpp/file.md) | header/source pairs and an umbrella header standing in for a real entry-point file |
-| 16.8 | 🅲 C | [languages/c.md](languages/c/file.md) | no package system at all — the tree survives on convention alone |
-| 16.9 | 💎 Ruby | [languages/ruby.md](languages/ruby/file.md) | Zeitwerk autoloading derives the tree from the path automatically |
+| 16.1 | 🐍 Python | [Python](languages/python/README.md) | `__init__.py` as the entry point every other language's own convention is modeled after here |
+| 16.2 | 🟨 JavaScript / TypeScript | [JavaScript / TypeScript](languages/javascript-typescript/README.md) | `index.ts`, the closest exact parallel to `__init__.py` in any mainstream language |
+| 16.3 | ☕ Java | [Java](languages/java/README.md) | package-as-folder is compiler-enforced; no dedicated entry-point file needed |
+| 16.4 | 🟦 C# / .NET | [C# / .NET](languages/csharp/README.md) | nearly identical to Java's mapping, with .NET's own idioms (`record`, nullable reference types) |
+| 16.5 | 🐹 Go | [Go](languages/go/README.md) | any file in a folder is already part of that package — no aggregator file exists at all |
+| 16.6 | 🦀 Rust | [Rust](languages/rust/README.md) | `mod.rs`, a literal direct parallel to `__init__.py` |
+| 16.7 | 🔷 C++ | [C++](languages/cpp/README.md) | header/source pairs and an umbrella header standing in for a real entry-point file |
+| 16.8 | 🅲 C | [C](languages/c/README.md) | no package system at all — the tree survives on convention alone |
+| 16.9 | 💎 Ruby | [Ruby](languages/ruby/README.md) | Zeitwerk autoloading derives the tree from the path automatically |
 
 # 17. 🏁 Final Principles
 

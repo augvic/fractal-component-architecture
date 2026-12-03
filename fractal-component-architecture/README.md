@@ -245,6 +245,48 @@ Every language here gives you *some* form of this — a real static type system,
 
 > 🏷️ **A component whose signature could accept anything is a component whose contract lives only in a comment, if it lives anywhere at all.**
 
+## 5.4 💬 Comments Are Minimal: the Code Speaks for Itself
+
+Comments are kept to a minimum. A comment that labels a block of code ("# Wiring.", "// Validate input.", "/* Build the response. */") is a name that never made it into the code: the block wants to be a function or method carrying that name. Extract it, and the label becomes something the language checks, that callers can invoke and that a test can target — instead of prose that silently drifts out of date the first time the code under it changes.
+
+Instead of:
+
+```python
+# Wiring.
+a = A()
+b = B(a)
+c = C(a, b)
+```
+
+Name the block:
+
+```python
+def wiring() -> tuple[A, B, C]:
+    a = A()
+    b = B(a)
+    c = C(a, b)
+    return a, b, c
+
+a, b, c = wiring()
+```
+
+Or, depending on the context of the code, keep the results as the unit's own state:
+
+```python
+def wiring(self) -> None:
+    self.a = A()
+    self.b = B(self.a)
+    self.c = C(self.a, self.b)
+
+self.wiring()
+```
+
+The same applies to every other way a comment stands in for the code: a variable that needs a comment to explain it needs a better name; a magic value that needs a comment needs to be a named constant (§5.2); a parameter whose expected shape is described in a comment needs a real type (§5.3).
+
+A comment earns its place only when it says something the code *cannot*: **why** a non-obvious decision was made (a workaround for a known bug in a dependency, a deliberate deviation from the obvious approach, a constraint imposed from outside the codebase). It never restates **what** the code does — if the code needs that explanation, the code is what gets fixed.
+
+> 💬 **Every comment that describes what the code does is a name the code is still missing.**
+
 # 6. 🔤 Naming: The Folder Is the Unit, the Unit Is the Folder
 
 A component's folder name is the natural casing conversion of the one behavioral unit its entry point defines, and nothing else of consequence lives in that entry point besides what the unit needs (a small supporting type, a couple of constants used only inside that file).
@@ -255,6 +297,42 @@ api_client             →  ApiClient
 ```
 
 This is what lets a directory listing communicate the architecture on its own. Combined with §3.1's "every component is born a folder," it is also what makes the leaf → branch transition in §4 a complete non-event: a unit's name — and its folder, and its entry point's file path — never has to change just because it grew children.
+
+## 6.1 📝 Commit Messages Name the Components They Change
+
+Because every component has one stable name (its folder) and one stable position in the tree, a commit message can say exactly *where* in the architecture a change landed. Every commit follows the pattern:
+
+```text
+<type>(<changed components>): <description>
+```
+
+- **`<type>`** — what kind of change it is (table below).
+- **`<changed components>`** — the components the commit touches, written with their folder names. A nested component is written as its path through the tree, joined by `/` (`user_route/docs_handler` is the `docs_handler` component inside `user_route`); start the path at the most specific level that still identifies the component unambiguously. When one commit touches several unrelated components, separate them with commas — and if that list keeps growing, it is usually a sign the commit should be split.
+- **`<description>`** — a short sentence, in the imperative or past tense used consistently across the project, stating what changed.
+
+```text
+fix(user_route/docs_handler): Fixed the docs saving bug at user route.
+feat(actions/create_registration): Added e-mail confirmation step.
+refactor(api/routes): Extracted route registration into its own method.
+chore(repo): Updated development dependencies.
+```
+
+The most used types:
+
+| Type | Use it when the commit… |
+| --- | --- |
+| `feat` | adds a new behavior or capability |
+| `fix` | corrects a bug |
+| `refactor` | restructures code without changing its behavior |
+| `perf` | improves performance without changing behavior |
+| `test` | adds or changes tests only |
+| `docs` | changes documentation only |
+| `style` | changes formatting only (whitespace, ordering, lint fixes) |
+| `build` | changes the build system, packaging or dependencies |
+| `ci` | changes continuous-integration configuration |
+| `chore` | does maintenance that fits none of the above (tooling, housekeeping at the repo root) |
+
+The scope is the point: a project's history becomes searchable by component, exactly like its tree. `git log --grep "(user_route/docs_handler)"` answers "what has happened to this component?" the same way `ls` answers "what is this component made of?".
 
 # 7. 🏛️ The Composition Root and Explicit Dependency Injection
 
@@ -359,6 +437,8 @@ A value that must never be attacker- or user-editable at runtime (an endpoint an
 - **Is every component's public surface strongly typed**, with no `Any`/`any`/`interface{}`/raw `object` used as a shortcut where a real type or contract belongs (§5.3)?
 - **Does every branch's entry point say honestly whether it's a container or active**, and does the code match that?
 - **Does the file/unit name match, in both directions**, the naming convention in §6?
+- **Are comments minimal**, with every block a comment would have labeled extracted into a named function or method instead, and the remaining comments explaining only *why*, never *what* (§5.4)?
+- **Does every commit follow `<type>(<changed components>): <description>`**, naming the changed components by their folder names and tree path (§6.1)?
 - **Does every external-facing leaf have an abstract contract**, and does its consumer depend on the contract, not the concrete class?
 - **Is an authorization/trust decision based on verified data**, not just data that merely satisfies a contract's shape?
 - **Is every business operation a single-entry-point Action**, callable the same way regardless of what triggers it?

@@ -39,7 +39,7 @@ Structure is decided first; implementation fills the shape the tree already decl
 | Section | Topic |
 | --- | --- |
 | 1–2 | Purpose, philosophy, the project as a tree of components |
-| 3–6 | Leaf and branch shapes, entry points, behavioral units, naming |
+| 3–6 | Leaf and branch shapes, entry points, behavioral units, strong typing, minimal comments, naming, commit messages |
 | 7–8 | Composition root, explicit dependency injection, abstract dependencies |
 | 9–14 | Actions, data carriers, errors, long-running components, adapters, configuration |
 | 15 | Language-agnostic checklist |

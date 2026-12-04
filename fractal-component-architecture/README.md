@@ -307,7 +307,7 @@ Because every component has one stable name (its folder) and one stable position
 ```
 
 - **`<type>`** — what kind of change it is (table below).
-- **`<changed components>`** — the components the commit touches, written with their folder names. A nested component is written as its path through the tree, joined by `/` (`user_route/docs_handler` is the `docs_handler` component inside `user_route`); start the path at the most specific level that still identifies the component unambiguously. When one commit touches several unrelated components, separate them with commas — and if that list keeps growing, it is usually a sign the commit should be split.
+- **`<changed components>`** — the components the commit touches, written with their folder names. A nested component is written as its path through the tree, joined by `/` (`user_route/docs_handler` is the `docs_handler` component inside `user_route`); start the path at the most specific level that still identifies the component unambiguously. When one commit touches several components, list each one by its own full path, separated by a comma and a space (`blocks/block_outline, blocks/block_edges, ui/pages/card_editor`) — never collapsed into a shared parent, so every changed component stays individually searchable.
 - **`<description>`** — a short sentence, in the imperative or past tense used consistently across the project, stating what changed.
 
 ```text
@@ -315,6 +315,12 @@ fix(user_route/docs_handler): Fixed the docs saving bug at user route.
 feat(actions/create_registration): Added e-mail confirmation step.
 refactor(api/routes): Extracted route registration into its own method.
 chore(repo): Updated development dependencies.
+```
+
+A commit that changes several components at once lists all of them:
+
+```text
+feat(blocks/block_outline, blocks/block_edges, ui/pages/card_editor, preferences/map_colors): Added the "Borda da quadra" tool, lines along the inside of a block at a distance from its streets.
 ```
 
 The most used types:

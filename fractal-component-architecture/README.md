@@ -298,29 +298,22 @@ api_client             →  ApiClient
 
 This is what lets a directory listing communicate the architecture on its own. Combined with §3.1's "every component is born a folder," it is also what makes the leaf → branch transition in §4 a complete non-event: a unit's name — and its folder, and its entry point's file path — never has to change just because it grew children.
 
-## 6.1 📝 Commit Messages Name the Components They Change
+## 6.1 📝 Commit Messages Describe the Change
 
-Because every component has one stable name (its folder), a commit message can say exactly *which* parts of the architecture a change landed in. Every commit follows the pattern:
+Every commit follows the pattern:
 
 ```text
-<type>(<changed components>): <description>
+<type>: <description>
 ```
 
 - **`<type>`** — what kind of change it is (table below).
-- **`<changed components>`** — only the components that were actually edited, modified or created by the commit, written with their folder names. The full path through the tree is not needed, and a parent that was not itself changed is not mentioned. When there are several, separate them with `/` (`user_route/docs_handler` means both `user_route` and `docs_handler` were changed).
 - **`<description>`** — a short sentence, in the imperative or past tense used consistently across the project, stating what changed.
 
 ```text
-fix(user_route/docs_handler): Fixed the docs saving bug at user route.
-feat(create_registration): Added e-mail confirmation step.
-refactor(routes): Extracted route registration into its own method.
-chore(repo): Updated development dependencies.
-```
-
-A commit that changes several components at once lists all of them:
-
-```text
-feat(block_outline/block_edges/card_editor/map_colors): Added the "Borda da quadra" tool, lines along the inside of a block at a distance from its streets.
+fix: Fixed the docs saving bug at user route.
+feat: Added e-mail confirmation step.
+refactor: Extracted route registration into its own method.
+chore: Updated development dependencies.
 ```
 
 The most used types:
@@ -338,7 +331,7 @@ The most used types:
 | `ci` | changes continuous-integration configuration |
 | `chore` | does maintenance that fits none of the above (tooling, housekeeping at the repo root) |
 
-The scope is the point: a project's history becomes searchable by component. `git log --grep "docs_handler"` answers "what has happened to this component?" the same way `ls` answers "what is this component made of?".
+Use the description to make the change clear; the type identifies its category.
 
 # 7. 🏛️ The Composition Root and Explicit Dependency Injection
 
@@ -444,7 +437,7 @@ A value that must never be attacker- or user-editable at runtime (an endpoint an
 - **Does every branch's entry point say honestly whether it's a container or active**, and does the code match that?
 - **Does the file/unit name match, in both directions**, the naming convention in §6?
 - **Are comments minimal**, with every block a comment would have labeled extracted into a named function or method instead, and the remaining comments explaining only *why*, never *what* (§5.4)?
-- **Does every commit follow `<type>(<changed components>): <description>`**, naming only the components actually changed or created, by folder name, separated by `/` (§6.1)?
+- **Does every commit follow `<type>: <description>`** (§6.1)?
 - **Does every external-facing leaf have an abstract contract**, and does its consumer depend on the contract, not the concrete class?
 - **Is an authorization/trust decision based on verified data**, not just data that merely satisfies a contract's shape?
 - **Is every business operation a single-entry-point Action**, callable the same way regardless of what triggers it?
